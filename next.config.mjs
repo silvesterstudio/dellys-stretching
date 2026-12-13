@@ -22,7 +22,6 @@ const nextConfig = {
       "/api/auth/setup",
       "/api/me",
       "/api/dashboard",
-      "/_next/static/:path*",
       "/_next/image",
       "/class-media/:path*",
       "/impulsnewlogo.png",
@@ -36,6 +35,9 @@ const nextConfig = {
         ...sharedRoutes.map((source) => ({ source, destination: impulsOrigin + source })),
         ...existingKioskRoutes.map((source) => ({ source, destination: `${impulsOrigin}/classes${source}` })),
       ],
+      // Local notice assets are served first. Shared class pages still get
+      // their versioned Next.js bundles from Impuls.
+      fallback: [{ source: "/_next/static/:path*", destination: `${impulsOrigin}/_next/static/:path*` }],
     };
   },
 };

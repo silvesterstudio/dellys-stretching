@@ -1,0 +1,82 @@
+body {
+  margin: 0;
+  background: #f5f6f0;
+  color: #17201a;
+  font-family: system-ui, sans-serif;
+}
+
+.move-notice {
+  display: grid;
+  min-height: 100dvh;
+  box-sizing: border-box;
+  place-items: center;
+  padding: clamp(16px, 5vw, 48px);
+}
+
+.move-notice-card {
+  width: min(100%, 33rem);
+  box-sizing: border-box;
+  padding: clamp(22px, 5vw, 44px);
+  border: 1px solid #dfe3d8;
+  border-radius: 20px;
+  background: #fff;
+}
+
+.move-notice-card h1 {
+  margin: 0;
+  font-size: clamp(1.85rem, 6vw, 2.8rem);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.move-notice-card p {
+  margin: 14px 0 0;
+  color: #4b5b50;
+  line-height: 1.5;
+}
+
+.move-notice-actions {
+  margin-top: 24px;
+}
+
+.move-notice-link {
+  display: inline-flex;
+  min-height: 44px;
+  box-sizing: border-box;
+  align-items: center;
+  padding: 11px 16px;
+  border-radius: 10px;
+  background: #d8f584;
+  color: #17201a;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.move-notice-link:hover {
+  background: #cbed69;
+}
+
+.move-notice-timer {
+  margin-top: 12px;
+  font-size: 0.875rem;
+}
+
+.move-notice-timer p {
+  margin: 0;
+}
+
+.move-notice-timer button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #3c5343;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.move-notice :focus-visible {
+  outline: 2px solid #284435;
+  outline-offset: 4px;
+}

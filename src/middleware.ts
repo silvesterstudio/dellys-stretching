@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { normalizeKioskToken } from "@/lib/kiosk-token";
+import { isLocale } from "@/i18n/config";
 
 const classSections = new Set([
   "admin", "book", "confidentialitate", "dashboard", "login", "memberships",
@@ -10,6 +11,8 @@ const sharedPaths = new Set([
   "/admin", "/admin/check-in", "/cont", "/check-in", "/auth/callback", "/auth/confirm", "/reset-password",
   "/api/auth/setup", "/api/me", "/api/dashboard", "/api/kiosk/version", "/api/kiosk/device", "/api/scan",
 ]);
+
+const publicEntrySections = new Set(["program", "landing"]);
 
 const checkInPaths = new Set(["/check-in", "/check-in?service=group", "/check-in?service=gym"]);
 
@@ -25,6 +28,25 @@ function redirectWithinDellys(request: NextRequest, path: string, query: URLSear
 
 export function middleware(request: NextRequest) {
   const { pathname, searchParams } = request.nextUrl;
+  if (/^\/mutare\/(ro|ru)\/?$/.test(pathname)) return NextResponse.next();
+
+  if (request.method === "GET" || request.method === "HEAD") {
+    const entry = pathname.split("/").filter(Boolean);
+    if (entry[0] === "classes") entry.shift();
+    const explicitLocale = isLocale(entry[0] ?? "") ? entry.shift() : undefined;
+    if (entry.length === 0 || (entry.length === 1 && publicEntrySections.has(entry[0]))) {
+      const preferredLocale = explicitLocale ?? searchParams.get("lang")
+        ?? request.cookies.get("classes-locale")?.value ?? request.cookies.get("NEXT_LOCALE")?.value;
+      const locale = preferredLocale && isLocale(preferredLocale)
+        ? preferredLocale
+        : request.headers.get("accept-language")?.toLowerCase().startsWith("ru") ? "ru" : "ro";
+      const query = new URLSearchParams();
+      const location = searchParams.get("loc");
+      if (location && /^[a-z0-9_-]{1,64}$/i.test(location)) query.set("loc", location);
+      return redirectWithinDellys(request, `/mutare/${locale}`, query);
+    }
+  }
+
   // Pass authenticated requests and form submissions to the upstream class app.
   if (pathname === "/classes" || pathname.startsWith("/classes/") || sharedPaths.has(pathname) ||
       (pathname === "/login" && checkInPaths.has(searchParams.get("next") ?? ""))) {
