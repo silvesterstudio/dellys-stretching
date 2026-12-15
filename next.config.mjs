@@ -1,4 +1,6 @@
 const impulsOrigin = "https://impulssport.md";
+const handoffOrigin = process.env.DELLYS_HANDOFF_IMPULS_ORIGIN ?? impulsOrigin;
+const authorizeHandoff = "/api/auth/dellys/authorize";
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -32,6 +34,7 @@ const nextConfig = {
 
     return {
       beforeFiles: [
+        { source: authorizeHandoff, destination: new URL(authorizeHandoff, handoffOrigin).href },
         ...sharedRoutes.map((source) => ({ source, destination: impulsOrigin + source })),
         ...existingKioskRoutes.map((source) => ({ source, destination: `${impulsOrigin}/classes${source}` })),
       ],

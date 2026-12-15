@@ -9,6 +9,7 @@ const classSections = new Set([
 
 const sharedPaths = new Set([
   "/admin", "/admin/check-in", "/cont", "/check-in", "/auth/callback", "/auth/confirm", "/reset-password",
+  "/api/auth/dellys/authorize",
   "/api/auth/setup", "/api/me", "/api/dashboard", "/api/kiosk/version", "/api/kiosk/device", "/api/scan",
 ]);
 

@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { cookies, headers } from "next/headers";
 import { isLocale } from "@/i18n/config";
 import { AuthHashRelay } from "@/components/auth/AuthHashRelay";
 import { ContinueToProgram } from "./ContinueToProgram";
@@ -22,8 +23,23 @@ export default async function MoveNoticePage({ params, searchParams }: {
   if (!isLocale(lang)) notFound();
 
   const { loc } = await searchParams;
-  const program = new URL(`/classes/${lang}/program`, "https://impulssport.md");
-  if (loc && /^[a-z0-9_-]{1,64}$/i.test(loc)) program.searchParams.set("loc", loc);
+  // Cookie presence only avoids an unnecessary round trip for anonymous visitors.
+  // The shared Impuls backend validates the session before issuing a handoff.
+  const hasSessionCookie = (await cookies()).getAll()
+    .some(({ name }) => /^sb-[a-z0-9-]+-auth-token(?:\.[0-9]+)?$/i.test(name));
+  const impulsOrigin = process.env.DELLYS_HANDOFF_IMPULS_ORIGIN ?? "https://impulssport.md";
+  const destination = hasSessionCookie
+    ? new URL("/api/auth/dellys/start", impulsOrigin)
+    : new URL(`/classes/${lang}/program`, impulsOrigin);
+  if (hasSessionCookie) {
+    destination.searchParams.set("lang", lang);
+    const requestHeaders = await headers();
+    if (requestHeaders.get("host") === "www.dellys.md" ||
+        requestHeaders.get("x-forwarded-host") === "www.dellys.md") {
+      destination.searchParams.set("source", "www");
+    }
+  }
+  if (loc && /^[a-z0-9_-]{1,64}$/i.test(loc)) destination.searchParams.set("loc", loc);
 
   return (
     <main className="move-notice">
@@ -31,7 +47,7 @@ export default async function MoveNoticePage({ params, searchParams }: {
       <div className="move-notice-card">
         <h1>{copy[lang].title}</h1>
         <p>{copy[lang].description}</p>
-        <ContinueToProgram locale={lang} href={program.href} />
+        <ContinueToProgram locale={lang} href={destination.href} />
       </div>
     </main>
   );
