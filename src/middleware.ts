@@ -17,6 +17,18 @@ const publicEntrySections = new Set(["program", "landing"]);
 
 const checkInPaths = new Set(["/check-in", "/check-in?service=group", "/check-in?service=gym"]);
 
+const impulsOrigin = "https://impulssport.md";
+
+// These pages render on Impuls, and their scripts no longer load through this
+// domain, so open them there. Emailed links keep their token in the query (or
+// in the fragment, which browsers carry across a redirect). The group scanner
+// stays: the tablet's device code is saved under this domain.
+function opensOnImpuls(pathname: string) {
+  if (/^\/classes(\/(ro|ru))?\/(kiosk|api)(\/|$)/.test(pathname)) return false;
+  return pathname === "/classes" || pathname.startsWith("/classes/") || pathname === "/login" ||
+    (sharedPaths.has(pathname) && !pathname.startsWith("/api/"));
+}
+
 function redirectWithinDellys(request: NextRequest, path: string, query: URLSearchParams) {
   const target = request.nextUrl.clone();
   target.pathname = path;
@@ -46,6 +58,13 @@ export function middleware(request: NextRequest) {
       if (location && /^[a-z0-9_-]{1,64}$/i.test(location)) query.set("loc", location);
       return redirectWithinDellys(request, `/mutare/${locale}`, query);
     }
+  }
+
+  if ((request.method === "GET" || request.method === "HEAD") && opensOnImpuls(pathname)) {
+    return NextResponse.redirect(new URL(pathname + request.nextUrl.search, impulsOrigin), {
+      status: 307,
+      headers: { "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" },
+    });
   }
 
   // Pass authenticated requests and form submissions to the upstream class app.
