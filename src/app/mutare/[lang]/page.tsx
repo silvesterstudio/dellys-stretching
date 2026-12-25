@@ -45,6 +45,9 @@ export default async function MoveNoticePage({ params, searchParams }: {
     <main className="move-notice">
       <AuthHashRelay locale={lang} />
       <div className="move-notice-card">
+        {/* The file comes from impulssport.md through the shared rewrite. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="move-notice-logo" src="/impulsnewlogo.png" alt="Impuls Sport" />
         <h1>{copy[lang].title}</h1>
         <p>{copy[lang].description}</p>
         <ContinueToProgram locale={lang} href={destination.href} />

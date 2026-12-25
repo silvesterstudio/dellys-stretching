@@ -1,8 +1,8 @@
 body {
   margin: 0;
-  background: #f5f6f0;
-  color: #17201a;
-  font-family: system-ui, sans-serif;
+  background: #f6f6f7;
+  color: #202223;
+  font-family: var(--font-unbounded), system-ui, sans-serif;
 }
 
 .move-notice {
@@ -17,22 +17,31 @@ body {
   width: min(100%, 33rem);
   box-sizing: border-box;
   padding: clamp(22px, 5vw, 44px);
-  border: 1px solid #dfe3d8;
-  border-radius: 20px;
+  border: 1px solid #e1e3e5;
+  border-radius: 16px;
   background: #fff;
+}
+
+.move-notice-logo {
+  display: block;
+  width: 132px;
+  height: auto;
+  margin-bottom: 24px;
 }
 
 .move-notice-card h1 {
   margin: 0;
-  font-size: clamp(1.85rem, 6vw, 2.8rem);
-  line-height: 1.1;
-  letter-spacing: -0.04em;
+  font-size: clamp(1.4rem, 5vw, 2rem);
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
 }
 
 .move-notice-card p {
   margin: 14px 0 0;
-  color: #4b5b50;
-  line-height: 1.5;
+  color: #6d7175;
+  font-size: 0.875rem;
+  line-height: 1.6;
 }
 
 .move-notice-actions {
@@ -41,19 +50,20 @@ body {
 
 .move-notice-link {
   display: inline-flex;
-  min-height: 44px;
+  min-height: 48px;
   box-sizing: border-box;
   align-items: center;
-  padding: 11px 16px;
-  border-radius: 10px;
-  background: #d8f584;
-  color: #17201a;
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: #c2410c;
+  color: #fff;
+  font-size: 0.8125rem;
   font-weight: 700;
   text-decoration: none;
 }
 
 .move-notice-link:hover {
-  background: #cbed69;
+  background: #9a3412;
 }
 
 .move-notice-timer {
@@ -70,13 +80,13 @@ body {
   padding: 0;
   border: 0;
   background: none;
-  color: #3c5343;
+  color: #202223;
   font: inherit;
   text-decoration: underline;
   cursor: pointer;
 }
 
 .move-notice :focus-visible {
-  outline: 2px solid #284435;
+  outline: 2px solid #c2410c;
   outline-offset: 4px;
 }
